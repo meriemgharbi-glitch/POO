@@ -20,9 +20,6 @@ private:
     Observateur** observateurs;  // tableau de pointeurs vers les observateurs
     int nbObservateurs;
 
-    Alerte* historique;          // tableau des alertes déjà créées
-    int nbAlertes;
-
     // Retourne le niveau le plus élevé parmi les seuils dépassés
     NiveauAlerte evaluer(double valeur);
 
@@ -41,7 +38,6 @@ public:
     void attacher(Observateur* o);
     void detacher(Observateur* o);
     void verifierTout();
-    void afficherHistorique();
 };
 
 #endif

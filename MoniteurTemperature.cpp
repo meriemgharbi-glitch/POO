@@ -14,12 +14,10 @@ MoniteurTemperature::MoniteurTemperature(int tailleMax) {
     capteurs = new Capteur*[tailleMax];
     seuils = new Seuil[tailleMax];
     observateurs = new Observateur*[tailleMax];
-    historique = new Alerte[tailleMax];
 
     nbCapteurs = 0;
     nbSeuils = 0;
     nbObservateurs = 0;
-    nbAlertes = 0;
 }
 
 // Destructeur : libère toute la mémoire allouée avec new
@@ -33,7 +31,6 @@ MoniteurTemperature::~MoniteurTemperature() {
     delete[] capteurs;
     delete[] seuils;
     delete[] observateurs;
-    delete[] historique;
 }
 
 // Compare la valeur à tous les seuils et retourne le niveau
@@ -110,10 +107,6 @@ void MoniteurTemperature::verifierTout() {
 
             if (niveau != NiveauAlerte::normal) {
                 Alerte a(capteurs[i]->getId(), capteurs[i]->getEmplacement(), valeur, niveau);
-                if (nbAlertes < tailleMax) {
-                    historique[nbAlertes] = a;
-                    nbAlertes++;
-                }
                 notifierTous(a);
             } else {
                 cout << "[OK] " << capteurs[i]->getEmplacement()
@@ -125,17 +118,5 @@ void MoniteurTemperature::verifierTout() {
             cout << "[ERREUR] Capteur " << capteurs[i]->getId()
                  << " defaillant : " << e.getMessage() << endl;
         }
-    }
-}
-
-// Affiche dans la console toutes les alertes enregistrées
-void MoniteurTemperature::afficherHistorique() {
-    if (nbAlertes == 0) {
-        cout << "Aucune alerte enregistree." << endl;
-        return;
-    }
-    cout << "=== Historique des alertes ===" << endl;
-    for (int i = 0; i < nbAlertes; i++) {
-        cout << historique[i].versChaine() << endl;
     }
 }
