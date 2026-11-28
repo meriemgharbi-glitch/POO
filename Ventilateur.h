@@ -12,7 +12,6 @@ public:
 
     void activer();
     void desactiver();
-
     bool estActif() const;
 };
 
