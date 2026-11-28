@@ -1,22 +1,26 @@
-#include <iostream>
-using namespace std;
-#include <string>
+#include "CapteurTemperature.h"
+#include "MoniteurTemperature.h"
 
-class capteur{
-protected:
-    string id;
-    string localisation;
-    double valeur;
+class ObservateurConsole : public Observateur {
 public:
-    capteur(const string& i, const string& loc, double a = 0.0): id(i), localisation(loc), valeur(a) {};
-    string getid()const{
-        return id;
+    void notifier(const Alerte& alerte) override {
+        alerte.afficher();
     }
-    string getLocalisation()const{
-        return localisation;
-    }
-    double getValeur()const{
-        return valeur;
-    }
-    virtual double read()=0;
 };
+
+int main() {
+    ObservateurConsole observateur;
+    MoniteurTemperature moniteur;
+
+    moniteur.attacher(&observateur);
+
+    moniteur.ajouterSeuil(Seuil(30.0, NiveauAlerte::avertissement));
+    moniteur.ajouterSeuil(Seuil(45.0, NiveauAlerte::critique));
+
+    moniteur.ajouterCapteur(new CapteurTemperature("C1", "Bureau", 24.0));
+    moniteur.ajouterCapteur(new CapteurTemperature("C2", "Armoire 1", 52.0));
+    moniteur.ajouterCapteur(new CapteurTemperature("C3", "Capteur en erreur", -300.0));
+
+    moniteur.verifierTout();
+    return 0;
+}

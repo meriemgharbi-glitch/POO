@@ -1,6 +1,5 @@
 #include <iostream>
 #include "MoniteurTemperature.h"
-#include "ErreurCapteur.h"
 using namespace std;
 
 // Constructeur paramétré : tailleMax = nombre maximal d'éléments par tableau
@@ -96,27 +95,26 @@ void MoniteurTemperature::detacher(Observateur* o) {
     }
 }
 
-// Lit chaque capteur, évalue la mesure, puis crée et envoie une alerte
-// si un seuil est dépassé. Si un capteur lance une ErreurCapteur,
-// on l'attrape et on passe au capteur suivant.
+// Lit chaque capteur, ignore les températures impossibles, puis envoie
+// une alerte si un seuil est dépassé.
 void MoniteurTemperature::verifierTout() {
     for (int i = 0; i < nbCapteurs; i++) {
-        try {
-            double valeur = capteurs[i]->lire();   // appel polymorphe
-            NiveauAlerte niveau = evaluer(valeur);
-
-            if (niveau != NiveauAlerte::normal) {
-                Alerte a(capteurs[i]->getId(), capteurs[i]->getEmplacement(), valeur, niveau);
-                notifierTous(a);
-            } else {
-                cout << "[OK] " << capteurs[i]->getEmplacement()
-                     << " (" << capteurs[i]->getId() << ") : "
-                     << valeur << " C" << endl;
-            }
-        }
-        catch (ErreurCapteur& e) {
+        double valeur = capteurs[i]->lire();   // appel polymorphe
+        if (valeur < -273.15) {
             cout << "[ERREUR] Capteur " << capteurs[i]->getId()
-                 << " defaillant : " << e.getMessage() << endl;
+                 << " a donne une temperature impossible : "
+                 << valeur << " C" << endl;
+            continue;
+        }
+
+        NiveauAlerte niveau = evaluer(valeur);
+        if (niveau != NiveauAlerte::normal) {
+            Alerte a(capteurs[i]->getId(), capteurs[i]->getEmplacement(), valeur, niveau);
+            notifierTous(a);
+        } else {
+            cout << "[OK] " << capteurs[i]->getEmplacement()
+                 << " (" << capteurs[i]->getId() << ") : "
+                 << valeur << " C" << endl;
         }
     }
 }
