@@ -21,15 +21,6 @@ void Alerte::afficher() const {
     cout << "Niveau : " << niveauAlerteEnChaine(niveau) << endl;
 }
 
-// Construit une ligne de texte, par exemple :
-// [critique] Armoire 1 (C1) : 65 C
-string Alerte::versChaine() const {
-    ostringstream flux;
-    flux << "[" << niveauAlerteEnChaine(niveau) << "] " << emplacement
-         << " (" << idCapteur << ") : " << valeur << " C";
-    return flux.str();
-}
-
 string Alerte::getIdCapteur() const {
     return idCapteur;
 }

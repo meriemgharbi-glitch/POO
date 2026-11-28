@@ -21,9 +21,6 @@ public:
     // Affiche l'alerte sur plusieurs lignes dans la console
     void afficher() const;
 
-    // Retourne l'alerte sur une seule ligne (utile pour l'historique et les fichiers)
-    string versChaine() const;
-
     // Getters
     string getIdCapteur() const;
     string getEmplacement() const;
