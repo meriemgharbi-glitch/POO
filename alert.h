@@ -1,24 +1,20 @@
-#include "alert.h"
-
-
+#ifndef ALERT_H_INCLUDED
+#define ALERT_H_INCLUDED
 using namespace std;
+class alert{
+private:
+    string sensorId;
+    double value;
+    alertLevel level;
 
-alert:: alert( string s, double val, alertLevel lev):sensorId(s),valeur(val),level(lev)){};
+public:
+    alert( string s, double val, alertLevel lev);
+    void afficher()const;
+    //Getters
+    string getSensorId()const;
+    double getValue()const;
+    alertLevel getLevel()const;
+};
 
 
-void alert::afficher()const{
-    cout << "ALERTE:"<< endl;
-    cout << "Capteur :"<< sensorId<< endl;
-    cout << "Temperature :"<< value <<"C" << endl;
-    cout << "Niveau :"<< levelToString(level) << endl;
-}
-
-string alert::getSensorId()const{
-    return sensorId;
-}
-double alert::getValue()const{
-    return value;
-}
-alertLevel alert::getLevel()const{
-    return level;
-}
+#endif // ALERT_H_INCLUDED
