@@ -1,19 +1,29 @@
-#include "capteur.h"
-#include <iostream>
+#include "Capteur.h"
 using namespace std;
 
-capteur::capteur(const string& i, const string& loc, const double& val):id(i), localisation(loc) ,valeur(val){};
+// Constructeur : on garde l'identifiant, l'emplacement et la valeur initiale
+Capteur::Capteur(string id, string emplacement, double valeur)
+    : id(id), emplacement(emplacement), valeur(valeur) {
+}
 
-virtual double capteur::read()=0;
+// Destructeur : rien à libérer ici, mais il doit être virtuel (voir le .h)
+Capteur::~Capteur() {
+}
 
-//Getters
-string capteur::getid()const{
+// Remarque : lire() n'est PAS défini ici, car c'est une méthode virtuelle pure
+
+void Capteur::setValeur(double valeur) {
+    this->valeur = valeur;
+}
+
+string Capteur::getId() const {
     return id;
 }
-string capteur::getLocalisation()const{
-    return localisation;
-}
-double capteur::getValeur()const{
-    return valeur;
+
+string Capteur::getEmplacement() const {
+    return emplacement;
 }
 
+double Capteur::getValeur() const {
+    return valeur;
+}

@@ -1,25 +1,26 @@
 #ifndef SEUIL_H_INCLUDED
 #define SEUIL_H_INCLUDED
 #include "NiveauAlerte.h"
-#include <iostream>
 using namespace std;
 
-class seuil{
+class Seuil {
 private:
-    double limit;
-    NiveauAlerte level;
+    double limite;          // température à partir de laquelle le seuil est atteint
+    NiveauAlerte niveau;    // niveau d'alerte associé à ce seuil
 
 public:
-    seuil( double l, NiveauAlerte x);
-    bool isExceeded( double t)const;
-    //Getters
-    double getLimit()const{
-        return limit;
-    }
-    NiveauAlerte getLevel()const{
-        return level;
-    }
-};
+    // Constructeur par défaut (nécessaire pour créer un tableau de Seuil)
+    Seuil();
 
+    // Constructeur paramétré
+    Seuil(double limite, NiveauAlerte niveau);
+
+    // Retourne vrai si la valeur atteint ou dépasse la limite
+    bool estDepasse(double valeur) const;
+
+    // Getters
+    double getLimite() const;
+    NiveauAlerte getNiveau() const;
+};
 
 #endif // SEUIL_H_INCLUDED
