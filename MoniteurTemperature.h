@@ -1,3 +1,4 @@
+
 #ifndef MONITEURTEMPERATURE_H
 #define MONITEURTEMPERATURE_H
 
@@ -6,37 +7,51 @@
 #include "Alerte.h"
 #include "Observateur.h"
 #include "NiveauAlerte.h"
+#include "Ventilateur.h"
 
 class MoniteurTemperature {
-private:
-    int tailleMax;               // capacité maximale de chaque tableau
 
-    Capteur** capteurs;          // tableau de pointeurs vers les capteurs
+private:
+    int tailleMax;
+
+    Capteur** capteurs;
     int nbCapteurs;
 
-    Seuil* seuils;               // tableau de seuils
+    Seuil* seuils;
     int nbSeuils;
 
-    Observateur** observateurs;  // tableau de pointeurs vers les observateurs
+    Observateur** observateurs;
     int nbObservateurs;
 
-    // Retourne le niveau le plus élevé parmi les seuils dépassés
+    // Objet ventilateur
+    Ventilateur ventilateur;
+
+    // Evaluation de la temperature
     NiveauAlerte evaluer(double valeur);
 
-    // Envoie l'alerte à tous les observateurs attachés
+    // Notification des observateurs
     void notifierTous(const Alerte& a);
 
 public:
-    // Constructeur paramétré (tailleMax = 20 par défaut)
-    MoniteurTemperature(int tailleMax = 20);
 
-    // Destructeur : libère la mémoire
+    // Constructeur et destructeur
+    MoniteurTemperature(int tailleMax = 20);
     ~MoniteurTemperature();
 
+    // Gestion des capteurs
     void ajouterCapteur(Capteur* c);
+
+    // Gestion des seuils
     void ajouterSeuil(Seuil s);
+
+    // Gestion des observateurs
     void attacher(Observateur* o);
     void detacher(Observateur* o);
+
+    // Etat du ventilateur
+    bool estVentilateurActif() const;
+
+    // Surveillance thermique
     void verifierTout();
 };
 
