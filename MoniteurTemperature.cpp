@@ -37,9 +37,9 @@ MoniteurTemperature::~MoniteurTemperature() {
 }
 
 // Compare la valeur à tous les seuils et retourne le niveau
-// le plus élevé parmi les seuils dépassés (NORMAL si aucun)
+// le plus élevé parmi les seuils dépassés (normal si aucun)
 NiveauAlerte MoniteurTemperature::evaluer(double valeur) {
-    NiveauAlerte resultat = NORMAL;
+    NiveauAlerte resultat = NiveauAlerte::normal;
     for (int i = 0; i < nbSeuils; i++) {
         if (seuils[i].estDepasse(valeur) && seuils[i].getNiveau() > resultat) {
             resultat = seuils[i].getNiveau();
@@ -108,7 +108,7 @@ void MoniteurTemperature::verifierTout() {
             double valeur = capteurs[i]->lire();   // appel polymorphe
             NiveauAlerte niveau = evaluer(valeur);
 
-            if (niveau != NORMAL) {
+            if (niveau != NiveauAlerte::normal) {
                 Alerte a(capteurs[i]->getId(), capteurs[i]->getEmplacement(), valeur, niveau);
                 if (nbAlertes < tailleMax) {
                     historique[nbAlertes] = a;

@@ -3,7 +3,7 @@
 
 using namespace std;
 
-alert:: alert( string s, double val, alertLevel lev):sensorId(s),valeur(val),level(lev)){};
+alert:: alert( string s, double val, NiveauAlerte lev):sensorId(s),valeur(val),level(lev)){};
 
 
 void alert::afficher()const{
@@ -19,6 +19,6 @@ string alert::getSensorId()const{
 double alert::getValue()const{
     return value;
 }
-alertLevel alert::getLevel()const{
+NiveauAlerte alert::getLevel()const{
     return level;
 }

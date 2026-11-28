@@ -1,6 +1,6 @@
 #include "seuil.h"
 
-seuil::seuil( double l, alertLevel x):limit(l), alertLevel(x){};
+seuil::seuil( double l, NiveauAlerte x):limit(l), level(x){};
 
 bool seuil::isExceeded( double t)const{
     return t>= limite;
@@ -10,6 +10,6 @@ bool seuil::isExceeded( double t)const{
 double seuil::getLimit()const{
     return limit;
 }
-alertLevel seuil::getLevel()const{
+NiveauAlerte seuil::getLevel()const{
     return level;
 }

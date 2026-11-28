@@ -1,22 +1,22 @@
 #ifndef SEUIL_H_INCLUDED
 #define SEUIL_H_INCLUDED
-#include "alertLevel.h"
+#include "NiveauAlerte.h"
 #include <iostream>
 using namespace std;
 
 class seuil{
 private:
     double limit;
-    alertLevel level;
+    NiveauAlerte level;
 
 public:
-    seuil( double l, alertLevel x);
+    seuil( double l, NiveauAlerte x);
     bool isExceeded( double t)const;
     //Getters
     double getLimit()const{
         return limit;
     }
-    alertLevel getLevel()const{
+    NiveauAlerte getLevel()const{
         return level;
     }
 };
