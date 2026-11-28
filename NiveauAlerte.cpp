@@ -1,11 +1,11 @@
 #include "NiveauAlerte.h"
 using namespace std;
 
-string levelToString( NiveauAlerte level){
-    switch(level){
+string niveauAlerteEnChaine(NiveauAlerte niveau) {
+    switch (niveau) {
         case NiveauAlerte::normal: return "normal";
-        case NiveauAlerte::avertissement: return "warninig";
-        case NiveauAlerte::critique: return "critical";
+        case NiveauAlerte::avertissement: return "avertissement";
+        case NiveauAlerte::critique: return "critique";
     }
     return "inconnu";
 }

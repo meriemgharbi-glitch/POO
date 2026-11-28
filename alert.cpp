@@ -10,7 +10,7 @@ void alert::afficher()const{
     cout << "ALERTE:"<< endl;
     cout << "Capteur :"<< sensorId<< endl;
     cout << "Temperature :"<< value <<"C" << endl;
-    cout << "Niveau :"<< levelToString(level) << endl;
+    cout << "Niveau :"<< niveauAlerteEnChaine(level) << endl;
 }
 
 string alert::getSensorId()const{

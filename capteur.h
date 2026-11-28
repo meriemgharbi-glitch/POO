@@ -12,18 +12,12 @@ protected:
 public:
     capteur(const string& i, const string& loc, double a = 0.0);
 
-    virtual double read()=0;
+    virtual double read();
 
     //Getters
-    string getid()const{
-        return id;
-    }
-    string getLocalisation()const{
-        return localisation;
-    }
-    double getValeur()const{
-        return valeur;
-    }
+    string getid()const;
+    string getLocalisation()const;
+    double getValeur()const;
 };
 
 
