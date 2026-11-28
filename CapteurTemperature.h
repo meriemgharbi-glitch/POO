@@ -1,15 +1,22 @@
-#ifndef CapteurTemperature_H_INCLUDED
-#define CapteurTemperature_H_INCLUDED
-#include "capteur.h"
+#ifndef CAPTEURTEMPERATURE_H_INCLUDED
+#define CAPTEURTEMPERATURE_H_INCLUDED
 #include <string>
+#include "Capteur.h"
 using namespace std;
 
-class CapteurTemperature: public capteur{
+class CapteurTemperature : public Capteur {
 private:
-    double offset;
+    double offset;      // correction d'étalonnage ajoutée à la mesure
+
 public:
-    CapteurTemperature(string i,string loc, double a = 0.0, double x=0.0);
-    double read() override;
-    void calibrate(double newoffset);
+    // Constructeur : valeur et offset valent 0 si on ne les donne pas
+    CapteurTemperature(string id, string emplacement, double valeur = 0.0, double offset = 0.0);
+
+    // Retourne la température corrigée (valeur + offset)
+    double lire() override;
+
+    // Change l'offset d'étalonnage
+    void calibrer(double nouvelOffset);
 };
-#endif // CapteurTemperature_H_INCLUDED
+
+#endif // CAPTEURTEMPERATURE_H_INCLUDED
