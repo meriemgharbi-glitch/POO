@@ -1,0 +1,6 @@
+#ifndef ALERT_H_INCLUDED
+#define ALERT_H_INCLUDED
+
+
+
+#endif // ALERT_H_INCLUDED
